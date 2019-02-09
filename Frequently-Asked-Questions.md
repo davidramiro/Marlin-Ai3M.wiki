@@ -1,6 +1,4 @@
-# Frequently Asked Questions
-
-Installing a custom firmware is not a 5-minute-job of flashing and forgetting
+Installing a custom firmware is not a 5-minute-job of flashing and forgetting about it. You might need to do some troubleshooting. Please thoroughly study the readme and this section before posting any questions or opening an issue. As always, Google, StackExchange and Marlin's own documentation and issue section probably have the answer to many of the questions that might come up.
 
 [Does this work with the Mega-S?](#does-this-work-with-the-mega-s)  
 [Can I brick my printer with this?](#can-i-brick-my-printer-with-this)  
