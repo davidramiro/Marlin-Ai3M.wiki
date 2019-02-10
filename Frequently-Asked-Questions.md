@@ -33,9 +33,9 @@ Yes. Use `stock_drivers.hex`.
 That is normal. If it doesn't beep on startup, it's on the new firmware.
 
 #### I want to get TMC2208. What should I consider?
-Do not get some cheap clones from Amazon or eBay - sspecially not v2.0 (chip on the top of the PCB). Get genuine ones from [Watterott](https://www.watterott.com/en/SilentStepStick-TMC2208-3D-Printer-Bundle-5pcs) or at least FYSETC v1.2. I cannot help you with troubleshooting if you decide to go with cheap drivers that have extremely poor thermal design.
+Do not get some cheap clones from Amazon or eBay - especially not v2.0 (chip on the top of the PCB). Get genuine ones from [Watterott](https://www.watterott.com/en/SilentStepStick-TMC2208-3D-Printer-Bundle-5pcs) or at least FYSETC v1.2. I cannot help you with troubleshooting if you decide to go with cheap drivers that have extremely poor thermal design.
 
-Set your Vref to at least 1.15V on the axis and 1.2V on the extruder and make sure your fan is cooling them appropriately.
+Set your Vref to at least 1.1V on X, Z, E1, and 1.2V on Y and E0. Make sure your fan is cooling them appropriately.
 
 #### My fan is louder on 12V. Will this cause any issues?
 No. For most materials, you can limit it to 65% in your slicer.
