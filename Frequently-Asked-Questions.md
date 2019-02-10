@@ -15,7 +15,7 @@ Installing a custom firmware is not a 5-minute-job of flashing and forgetting ab
 [Can I use a BLtouch with this firmware?](#can-i-use-a-bltouch-with-this-firmware)  
 [My print quality suddenly looks like shit!](#my-print-quality-suddenly-looks-like-shit)  
 [The Mesh test looks bad/messy.](#the-mesh-test-looks-badmessy)  
-[My Sunon (or other custom) fan only runs at 100%.](##my-sunon-or-other-custom-fan-only-runs-on-100)  
+[My Sunon (or other custom) fan only runs at 100%.](#my-sunon-or-other-custom-fan-only-runs-on-100)  
 
 
 ***
