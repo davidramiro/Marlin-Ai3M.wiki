@@ -11,7 +11,7 @@ On every release, I provide three different hex files that change the motor type
 
 #### Specific changes
 ##### Mega-S
-- In `Configuration.`, line `617`, adjust the E0 steps to 384 by editing the line as follows:  
+- In `Configuration.h`, line `617`, adjust the E0 steps to 384 by editing the line as follows:  
 `#define DEFAULT_AXIS_STEPS_PER_UNIT   { 80, 80, 400, 384 }`
 
 ##### PWM Settings
