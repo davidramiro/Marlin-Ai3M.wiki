@@ -1,4 +1,4 @@
-Installing a custom firmware is not a 5-minute-job of flashing and forgetting about it. You might need to do some troubleshooting. Please thoroughly study the readme and this section before posting any questions or opening an issue. As always, Google, StackExchange and Marlin's own documentation and issue section probably have the answer to many of the questions that might come up.
+Installing a custom firmware is not a 5-minute-job of flashing and forgetting about it. Please thoroughly study the readme and this FAQ before posting any questions or opening an issue. As always, Google, [StackExchange](https://3dprinting.stackexchange.com/) and Marlin's own documentation and [issue section](https://github.com/MarlinFirmware/Marlin/issues) probably have the answer to many of the questions that might come up.
 
 [Does this work with the Mega-S?](#does-this-work-with-the-mega-s)  
 [Can I brick my printer with this?](#can-i-brick-my-printer-with-this)  
@@ -7,7 +7,7 @@ Installing a custom firmware is not a 5-minute-job of flashing and forgetting ab
 [I want to get TMC2208. What should I consider?](#i-want-to-get-tmc2208-what-should-i-consider)  
 [My fan is louder on 12V. Will this cause any issues?](#my-fan-is-louder-on-12v-will-this-cause-any-issues)  
 [My stock fan whines. (Especially at layer two when printing a GCode from Cura)](#my-stock-fan-whines-especially-at-layer-two-when-printing-a-gcode-from-cura)  
-[My hotend fails to reach the desired temperature.](#my-hotend-fails-to-reach-the-desired-temperature)  
+[My hotend fails to reach the desired temperature or the temperature fluctuates.](#my-hotend-fails-to-reach-the-desired-temperature)  
 [The LED under my bed blinks rapidly.](#the-led-under-my-bed-blinks-rapidly)  
 [I have a Trigorilla Pro 32bit board. Will this work?](#i-have-a-trigorilla-pro-32bit-14x-in-onscreen-menu-will-this-work)  
 [The printer refuses to start and reports `Failed to enable Bed Leveling`.](#the-printer-refuses-to-start-and-reports-failed-to-enable-bed-leveling)  
@@ -15,6 +15,7 @@ Installing a custom firmware is not a 5-minute-job of flashing and forgetting ab
 [Can I use a BLtouch with this firmware?](#can-i-use-a-bltouch-with-this-firmware)  
 [My print quality suddenly looks like shit!](#my-print-quality-suddenly-looks-like-shit)  
 [The Mesh test looks bad/messy.](#the-mesh-test-looks-badmessy)  
+[My Sunon (or other custom) fan only runs at 100%.](##my-sunon-or-other-custom-fan-only-runs-on-100)  
 
 
 ***
@@ -43,7 +44,7 @@ No. For most materials, you can limit it to 65% in your slicer.
 Your fan will noticeably whine under 30%. If you set your max speed to 60%, it will try to start the fan at like 15% on layer two - that causes whining. Set your initial fan speed to 30% (advanced settings).
 
 #### My hotend fails to reach the desired temperature.
-Read the readme section about PID tuning. If it happens when the stock cooling fan kicks in, you might have not limited it to 70%.
+Read the [wiki section about PID tuning](https://github.com/davidramiro/Marlin-AI3M/wiki/Calibration#PID-tuning). If it happens when the stock cooling fan kicks in, you might have not limited it to 70%.
 
 Also, maybe try these PID values that work very well for me: `M301 P20.28 I1.45 D71.01` and save with `M500`
 
@@ -67,7 +68,10 @@ If it still doesn't work, you are probably experiencing a rare bug of Marlin 1.1
 There is a [fork that supports it](https://github.com/DerDominik/Marlin-AnycubicI3Mega-BLTouch).
 
 #### My print quality suddenly looks like shit!
-If everything is fine with your machine and you got it all calibrated, this firmware will produce the same if not better results than the stock firmware. Check the usual stuff - extrusion issues? Clogged nozzle/hotend? Bad bed adhesion? Loose belts or pulley grub screws? Bad/moist filament? You get the idea. If you are sure your machine is in splendid condition and your slicer settings are good, return to the official firmware. If that fixes the problem, feel free to create a bug report on GitHub.
+If everything is fine with your machine and you got it all [calibrated](https://github.com/davidramiro/Marlin-AI3M/wiki/Calibration), this firmware will produce the same if not better results than the stock firmware. Check the usual stuff - extrusion issues? Clogged nozzle/hotend? Bad bed adhesion? Loose belts or pulley grub screws? Bad/moist filament? You get the idea. If you are sure your machine is in splendid condition and your slicer settings are good, return to the official firmware. If that fixes the problem, feel free to create a bug report on GitHub.
 
 #### The Mesh test looks bad/messy.
 But your prints look good? Ignore it - it's just very quick and rough check. If you do have first layer/adhesion issues while printing as well, your Mesh is too high/too low. Redo it.
+
+#### My Sunon (or other custom) fan only runs at 100%.
+You need to [edit some PWM settings](https://github.com/davidramiro/Marlin-AI3M/wiki/Customization-&-Compiling#PWM-Settings) to fix that.
