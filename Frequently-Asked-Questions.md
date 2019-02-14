@@ -16,6 +16,7 @@ Installing a custom firmware is not a 5-minute-job of flashing and forgetting ab
 [My print quality suddenly looks like shit!](#my-print-quality-suddenly-looks-like-shit)  
 [The Mesh test looks bad/messy.](#the-mesh-test-looks-badmessy)  
 [My Sunon (or other custom) fan only runs at 100%.](#my-sunon-or-other-custom-fan-only-runs-at-100)  
+[How to go back to the manufacturer firmware?](#how-to-go-back-to-the-manufacturer-firmware)
 
 
 ***
@@ -74,4 +75,7 @@ If everything is fine with your machine and you got it all [calibrated](https://
 But your prints look good? Ignore it - it's just very quick and rough check. If you do have first layer/adhesion issues while printing as well, your Mesh is too high/too low. Redo it.
 
 #### My Sunon (or other custom) fan only runs at 100%.
-You need to [edit some PWM settings](https://github.com/davidramiro/Marlin-AI3M/wiki/Customization-&-Compiling#PWM-Settings) to fix that.
+You need to [edit some PWM settings](https://github.com/davidramiro/Marlin-AI3M/wiki/Customization-&-Compiling#PWM-Settings) to fix that. Some precompiled hex files can be found [here](https://kore.cc/i3mega/download/releases/special/soft-pwm/) (not regularly updated).
+
+#### How to go back to the manufacturer firmware?
+Flash the hex file from the [manufacturer's website](http://www.anycubic3d.com/support/show/594016.html) (in case it's offline, I have uploaded the stock firmwares [here](https://kore.cc/i3mega/download/stockFW/) as well). After flashing, send `M502` and `M500`. Now your machine is exactly as it came out of the box.
