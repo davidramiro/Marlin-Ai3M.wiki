@@ -5,7 +5,7 @@ On every release, I provide three different hex files that change the motor type
 ## Getting started
 - Download [Arduino IDE](https://www.arduino.cc/en/main/software)
 - Clone or download this repo
-- In the IDE, under `Tools -> Board` select `Guniono Mega or Mega 2560` and under `Processor`, select `ATmega2560`
+- In the IDE, under `Tools -> Board` select `Genuino Mega or Mega 2560` and under `Processor`, select `ATmega2560`
 - Start off by looking at line `559` to `566` and line `857` to `865` in `Configuration.h`, edit the file according to your stepper driver type and direction (see the comments)
 - Generally, you can enable options by uncommenting them (remove `//`) or disable by commenting them out (add `//`)
 
