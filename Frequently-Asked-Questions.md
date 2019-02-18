@@ -16,13 +16,14 @@ Installing a custom firmware is not a 5-minute-job of flashing and forgetting ab
 [My print quality suddenly looks like shit!](#my-print-quality-suddenly-looks-like-shit)  
 [The Mesh test looks bad/messy.](#the-mesh-test-looks-badmessy)  
 [My Sunon (or other custom) fan only runs at 100%.](#my-sunon-or-other-custom-fan-only-runs-at-100)  
-[How to go back to the manufacturer firmware?](#how-to-go-back-to-the-manufacturer-firmware)
+[How to go back to the manufacturer firmware?](#how-to-go-back-to-the-manufacturer-firmware)  
+[I have a very old i3 Mega with only one Z endstop. Will this work?](#i-have-a-very-old-i3-mega-with-only-one-z-endstop-will-this-work)
 
 
 ***
 
 #### Does this work with the Mega-S?
-Maybe, you might run into problems. For starters, the new extruder needs `M92 E384` and `M500` and even then it might not work well. I do not own that model so I can't do any development on it.
+Probably. I don't own this machine so I can't test it but several people reported that it's working. For starters, the new extruder needs `M92 E384` and `M500` and even then it might not work well. I do not own that model so I can't do any development on it.
 
 #### Can I brick my printer with this?
 No, as long as you don't have a power outage while flashing, you cannot do irreversible damage to your printer with this firmware. If you are running into issues, flashing the manufacturer firmware and sending `M502` + `M500` after resets your machine to its original condition.
@@ -79,3 +80,6 @@ You need to [edit some PWM settings](https://github.com/davidramiro/Marlin-AI3M/
 
 #### How to go back to the manufacturer firmware?
 Flash the hex file from the [manufacturer's website](http://www.anycubic3d.com/support/show/594016.html) (in case it's offline, I have uploaded the stock firmwares [here](https://kore.cc/i3mega/download/stockFW/) as well). After flashing, send `M502` and `M500`. Now your machine is exactly as it came out of the box.
+
+#### I have a very old i3 Mega with only one Z endstop. Will this work?
+Yes, but you will have to make a small adjustment as described here: https://github.com/davidramiro/Marlin-AI3M/wiki/Customization-&-Compiling
