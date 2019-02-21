@@ -1,12 +1,14 @@
-Without any changes, this firmware and the provided hex-files work best with an Anycubic i3 Mega with 2 Z-axis endstops.
+Without any changes, the firmware source code and the provided hex-files work with an Anycubic i3 Mega with 2 Z-axis endstops and TMC2208 with connectors in original orientation.
 
-On every release, I provide three different hex files that change the motor type and direction. Any further changes require editing and compiling the firmware yourself.
+The bare minimum you have to configure is motor direction and stepper driver type, which I am going to describe below. 
+
 
 ## Getting started
 - Download [Arduino IDE](https://www.arduino.cc/en/main/software)
 - Clone or download this repo
 - In the IDE, under `Tools -> Board` select `Genuino Mega or Mega 2560` and under `Processor`, select `ATmega2560`
 - Start off by looking at line `559` to `566` and line `857` to `865` in `Configuration.h`, edit the file according to your stepper driver type and direction (see the comments)
+- That's it for the basic setup. You can either make further adjustments or jump straight to [compilation](#Compiling).
 - Generally, you can enable options by uncommenting them (remove `//`) or disable by commenting them out (add `//`)
 
 #### Specific changes
