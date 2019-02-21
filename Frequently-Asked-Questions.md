@@ -67,7 +67,7 @@ Using cheapo TMC2208s from Amazon or eBay? Sorry - can't help you. For Watterott
 If it still doesn't work, you are probably experiencing a rare bug of Marlin 1.1.9 - report feedback to Marlin's GitHub.
 
 #### Can I use a BLtouch with this firmware?
-There is a [fork that supports it](https://github.com/DerDominik/Marlin-AnycubicI3Mega-BLTouch).
+Yes! There is a version of my firmware with BLtouch support and in-depth instructions [over here](https://github.com/MNieddu91/Marlin-AI3M-BLTouch).
 
 #### My print quality suddenly looks like shit!
 If everything is fine with your machine and you got it all [calibrated](https://github.com/davidramiro/Marlin-AI3M/wiki/Calibration), this firmware will produce the same if not better results than the stock firmware. Check the usual stuff - extrusion issues? Clogged nozzle/hotend? Bad bed adhesion? Loose belts or pulley grub screws? Bad/moist filament? You get the idea. If you are sure your machine is in splendid condition and your slicer settings are good, return to the official firmware. If that fixes the problem, feel free to create a bug report on GitHub.
