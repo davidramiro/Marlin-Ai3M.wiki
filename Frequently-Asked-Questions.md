@@ -13,7 +13,7 @@ Installing a custom firmware is not a 5-minute-job of flashing and forgetting ab
 [The printer refuses to start and reports `Failed to enable Bed Leveling`.](#the-printer-refuses-to-start-and-reports-failed-to-enable-bed-leveling)  
 [I am getting layer shifts on the Y axis.](#i-am-getting-layer-shifts-on-the-y-axis)  
 [Can I use a BLtouch with this firmware?](#can-i-use-a-bltouch-with-this-firmware)  
-[My print quality suddenly looks like shit!](#my-print-quality-suddenly-looks-like-shit)  
+[My print quality looks like shit!](#my-print-quality-looks-like-shit)  
 [The Mesh test looks bad/messy.](#the-mesh-test-looks-badmessy)  
 [My Sunon (or other custom) fan only runs at 100%.](#my-sunon-or-other-custom-fan-only-runs-at-100)  
 [How to go back to the manufacturer firmware?](#how-to-go-back-to-the-manufacturer-firmware)  
@@ -29,7 +29,7 @@ Probably. I don't own this machine so I can't test it but several people reporte
 No, as long as you don't have a power outage while flashing, you cannot do irreversible damage to your printer with this firmware. If you are running into issues, flashing the manufacturer firmware and sending `M502` + `M500` after resets your machine to its original condition.
 
 #### I use stock drivers on some motors and TMC2208 on others, can I use this firmware?
-Yes. Use `stock_drivers.hex`.
+Yes. Use `stock_drivers.hex`, if you haved reversed the connectors of the motors you use with TMC2208. If not, you will need to adjust the motor directions as described [here](https://github.com/davidramiro/Marlin-AI3M/wiki/Customization-&-Compiling).
 
 #### The display still shows 1.1.0.
 That is normal. If it doesn't beep on startup, it's on the new firmware.
@@ -69,7 +69,7 @@ If it still doesn't work, you are probably experiencing a rare bug of Marlin 1.1
 #### Can I use a BLtouch with this firmware?
 Yes! There is a version of my firmware with BLtouch support and in-depth instructions [over here](https://github.com/MNieddu91/Marlin-AI3M-BLTouch).
 
-#### My print quality suddenly looks like shit!
+#### My print quality looks like shit!
 If everything is fine with your machine and you got it all [calibrated](https://github.com/davidramiro/Marlin-AI3M/wiki/Calibration), this firmware will produce the same if not better results than the stock firmware. Check the usual stuff - extrusion issues? Clogged nozzle/hotend? Bad bed adhesion? Loose belts or pulley grub screws? Bad/moist filament? You get the idea. If you are sure your machine is in splendid condition and your slicer settings are good, return to the official firmware. If that fixes the problem, feel free to create a bug report on GitHub.
 
 #### The Mesh test looks bad/messy.
