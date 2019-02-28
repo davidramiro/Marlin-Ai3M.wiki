@@ -5,6 +5,7 @@ Installing a custom firmware is not a 5-minute-job of flashing and forgetting ab
 [I use stock drivers on some motors and TMC2208 on others, can I use this firmware?](#i-use-stock-drivers-on-some-motors-and-tmc2208-on-others-can-i-use-this-firmware)  
 [The display still shows 1.1.0.](#the-display-still-shows-110)  
 [I want to get TMC2208. What should I consider?](#i-want-to-get-tmc2208-what-should-i-consider)  
+[What about Vref voltages on TMC2208? ](#what-about-vref-voltages-on-tmc2208)  
 [My fan is louder on 12V. Will this cause any issues?](#my-fan-is-louder-on-12v-will-this-cause-any-issues)  
 [My stock fan whines. (Especially at layer two when printing a GCode from Cura)](#my-stock-fan-whines-especially-at-layer-two-when-printing-a-gcode-from-cura)  
 [My hotend fails to reach the desired temperature or the temperature fluctuates.](#my-hotend-fails-to-reach-the-desired-temperature)  
@@ -23,13 +24,14 @@ Installing a custom firmware is not a 5-minute-job of flashing and forgetting ab
 ***
 
 #### Does this work with the Mega-S?
-Probably. I don't own this machine so I can't test it but several people reported that it's working. For starters, the new extruder needs `M92 E384` and `M500` and even then it might not work well. I do not own that model so I can't do any development on it.
+Most likely. I don't own this machine so I can't test it but several people reported that it's working. For starters, the new extruder needs `M92 E384` and `M500`. [Calibrate the extruder](https://github.com/davidramiro/Marlin-AI3M/wiki/Calibration) afterwards.
 
 #### Can I brick my printer with this?
-No, as long as you don't have a power outage while flashing, you cannot do irreversible damage to your printer with this firmware. If you are running into issues, flashing the manufacturer firmware and sending `M502` + `M500` after resets your machine to its original condition.
+No, as long as you don't have a power outage while flashing, you cannot do irreversible damage to your printer with this firmware. If you are running into issues, [flashing the manufacturer firmware](How to go back to the manufacturer firmware?) and sending `M502` + `M500` after resets your machine to its original condition.
 
 #### I use stock drivers on some motors and TMC2208 on others, can I use this firmware?
-Yes. Use `stock_drivers.hex`, if you haved reversed the connectors of the motors you use with TMC2208. If not, you will need to adjust the motor directions as described [here](https://github.com/davidramiro/Marlin-AI3M/wiki/Customization-&-Compiling).
+Yes. Most likely, `stock_drivers.hex` will work just fine (if you reversed your TMC2208's connectors or use "v2.0")
+If not, you will need to adjust the motor directions as described [here](https://github.com/davidramiro/Marlin-AI3M/wiki/Customization-&-Compiling).
 
 #### The display still shows 1.1.0.
 That is normal. If it doesn't beep on startup, it's on the new firmware.
@@ -37,7 +39,8 @@ That is normal. If it doesn't beep on startup, it's on the new firmware.
 #### I want to get TMC2208. What should I consider?
 Do not get some cheap clones from Amazon or eBay - especially not v2.0 (chip on the top of the PCB). Get genuine ones from [Watterott](https://www.watterott.com/en/SilentStepStick-TMC2208-3D-Printer-Bundle-5pcs) or at least FYSETC v1.2. I cannot help you with troubleshooting if you decide to go with cheap drivers that have extremely poor thermal design.
 
-Set your Vref to at least 1.1V on X, Z, E1, and 1.2V on Y and E0. Make sure your fan is cooling them appropriately.
+#### What about Vref voltages on TMC2208?
+Set your Vref to at least 1V on X, Z, E1, and 1.15V on Y and E0. Make sure your fan is cooling them appropriately. You can lower the voltage afterwards, if you want to be precise about it. Too low and you will get layer shifts. There is no "perfect" voltage - though the often recommended 0.85-0.95V are too low on some machines.
 
 #### My fan is louder on 12V. Will this cause any issues?
 No. For most materials, you can limit it to 65% in your slicer.
@@ -62,7 +65,7 @@ Using my S3D profile? It's set to use Mesh Bed Leveling. If you don't use that f
 You did the Mesh Leveling and it still reports this? You probably forgot to save it with `M500` after, redo the process. Also, not sending `M502` + `M500` after flashing the firmware might cause this.
 
 #### I am getting layer shifts on the Y axis.
-Using cheapo TMC2208s from Amazon or eBay? Sorry - can't help you. For Watterott and FYSETC TMC2208: Increase your Vref to at least 1.2V, make sure they are properly cooled. Disable jerk and acceleration control if you use Cura and make sure your pulley and belt is tightened.
+Using cheapo TMC2208s from Amazon or eBay? Sorry - can't help you. For Watterott and FYSETC TMC2208: Increase your Y axis Vref to at least 1.2V, make sure they are properly cooled. Disable jerk and acceleration control if you use Cura and make sure your pulley and belt is tightened.
 
 If it still doesn't work, you are probably experiencing a rare bug of Marlin 1.1.9 - report feedback to Marlin's GitHub.
 
