@@ -1,7 +1,10 @@
 Installing a custom firmware is not a 5-minute-job of flashing and forgetting about it. Please thoroughly study the readme and this FAQ before posting any questions or opening an issue. As always, Google, [StackExchange](https://3dprinting.stackexchange.com/) and Marlin's own documentation and [issue section](https://github.com/MarlinFirmware/Marlin/issues) probably have the answer to many of the questions that might come up.
 
 [Does this work with the Mega-S?](#does-this-work-with-the-mega-s)  
+[Are there any disadvantages to the original firmware?](#are-there-any-disadvantages-to-the-original-firmware)  
 [Can I brick my printer with this?](#can-i-brick-my-printer-with-this)  
+[The special menu doesn't work.](#the-special-menu-doesnt-work)  
+[The printer freezes when entering the Print menu.](#the-printer-freezes-when-entering-the-print-menu)  
 [I use stock drivers on some motors and TMC2208 on others, can I use this firmware?](#i-use-stock-drivers-on-some-motors-and-tmc2208-on-others-can-i-use-this-firmware)  
 [The display still shows 1.1.0.](#the-display-still-shows-110)  
 [I want to get TMC2208. What should I consider?](#i-want-to-get-tmc2208-what-should-i-consider)  
@@ -24,10 +27,22 @@ Installing a custom firmware is not a 5-minute-job of flashing and forgetting ab
 ***
 
 #### Does this work with the Mega-S?
-Most likely. I don't own this machine so I can't test it but several people reported that it's working. For starters, the new extruder needs `M92 E384` and `M500`. [Calibrate the extruder](https://github.com/davidramiro/Marlin-AI3M/wiki/Calibration) afterwards.
+Should work just fine. I don't own this machine so I can't test it but several people reported that it's working. For starters, the new extruder needs `M92 E384` and `M500`. [Calibrate the extruder](https://github.com/davidramiro/Marlin-AI3M/wiki/Calibration) afterwards.
+
+#### Are there any disadvantages to the original firmware?
+Resume from power loss doesn't work (I might look into it at some point, but I never needed this feature myself). Other than that, the start and endstops beep are off in this firmware.
 
 #### Can I brick my printer with this?
 No, as long as you don't have a power outage while flashing, you cannot do irreversible damage to your printer with this firmware. If you are running into issues, [flashing the manufacturer firmware](How to go back to the manufacturer firmware?) and sending `M502` + `M500` after resets your machine to its original condition.
+
+#### The special menu doesn't work.
+If the screen simply freezes when entering the SD print menu, [see below.](#the-printer-freezes-when-entering-the-print-menu) 
+For the special menu to work, you need to have a working SD card inserted.
+The i3 Mega is very picky about SD cards. Use smaller cards, SD cards over 16GB can cause issues. Format your card as FAT or FAT32 with [this tool](https://www.sdcard.org/downloads/formatter_4/). Also, the SD port can be a bit weird sometimes, try not fully inserting the card.
+
+#### The printer freezes when entering the Print menu.
+Special characters on any file or folders name on the SD card will cause the file menu to freeze. Simply replace or remove every special character (Chinese, Arabic, Russian, accents, German & Scandinavian umlauts, ...) from the name. Symbols like dashes or underscores are no problem.
+Important note: On the SD card that comes with the printer there is a folder with Chinese characters in it by default. Please rename or remove it.
 
 #### I use stock drivers on some motors and TMC2208 on others, can I use this firmware?
 Yes. Most likely, `stock_drivers.hex` will work just fine (if you reversed your TMC2208's connectors or use "v2.0")
