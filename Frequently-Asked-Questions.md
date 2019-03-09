@@ -31,8 +31,9 @@ Installing a custom firmware is not a 5-minute-job of flashing and forgetting ab
 Should work just fine. I don't own this machine so I can't test it but several people reported that it's working. For starters, the new extruder needs `M92 E384` and `M500`. [Calibrate the extruder](https://github.com/davidramiro/Marlin-AI3M/wiki/Calibration) afterwards.
 
 #### Are there any disadvantages to the original firmware?
-Resume from power loss doesn't work (I might look into it at some point, but I never needed this feature myself). Other than that, the start and endstops beeps are off in this firmware.
-Keep in mind that even on the manufacturer firmware, you were always running Marlin on your printer. Just a very, very old and outdated version. So the printing process (and thus slicer settings etc.) don't need to be changed unless you want to use a new feature I included or optimized for our model, but that's up to you. Basically, you can just flash it by following the instructions and continue printing like you did before.
+Resume from power loss doesn't work (I might look into it at some point, but I never needed this feature myself). Other than that, the start and endstops beeps are off in this firmware.   
+Keep in mind that even on the manufacturer firmware, you were always running Marlin on your printer. Just a very, very old and outdated version. So the printing process (and thus slicer settings etc.) don't need to be changed unless you want to use a new feature I included or optimized for our model, but that's up to you.  
+Basically, you can just flash it by following the instructions and continue printing like you did before.
 
 #### Can I brick my printer with this?
 No, as long as you don't have a power outage while flashing, you cannot do irreversible damage to your printer with this firmware. If you are running into issues, [flashing the manufacturer firmware](How to go back to the manufacturer firmware?) and sending `M502` + `M500` after resets your machine to its original condition.
