@@ -18,6 +18,7 @@ Installing a custom firmware is not a 5-minute-job of flashing and forgetting ab
 [I am getting layer shifts on the Y axis.](#i-am-getting-layer-shifts-on-the-y-axis)  
 [Can I use a BLtouch with this firmware?](#can-i-use-a-bltouch-with-this-firmware)  
 [My print quality looks like shit!](#my-print-quality-looks-like-shit)  
+[My print suddenly stopped!](#my-print-suddenly-stopped)  
 [The Mesh test looks bad/messy.](#the-mesh-test-looks-badmessy)  
 [My Sunon (or other custom) fan only runs at 100%.](#my-sunon-or-other-custom-fan-only-runs-at-100)  
 [How to go back to the manufacturer firmware?](#how-to-go-back-to-the-manufacturer-firmware)  
@@ -30,7 +31,8 @@ Installing a custom firmware is not a 5-minute-job of flashing and forgetting ab
 Should work just fine. I don't own this machine so I can't test it but several people reported that it's working. For starters, the new extruder needs `M92 E384` and `M500`. [Calibrate the extruder](https://github.com/davidramiro/Marlin-AI3M/wiki/Calibration) afterwards.
 
 #### Are there any disadvantages to the original firmware?
-Resume from power loss doesn't work (I might look into it at some point, but I never needed this feature myself). Other than that, the start and endstops beep are off in this firmware.
+Resume from power loss doesn't work (I might look into it at some point, but I never needed this feature myself). Other than that, the start and endstops beeps are off in this firmware.
+Keep in mind that even on the manufacturer firmware, you were always running Marlin on your printer. Just a very, very old and outdated version. So the printing process (and thus slicer settings etc.) don't need to be changed unless you want to use a new feature I included or optimized for our model, but that's up to you. Basically, you can just flash it by following the instructions and continue printing like you did before.
 
 #### Can I brick my printer with this?
 No, as long as you don't have a power outage while flashing, you cannot do irreversible damage to your printer with this firmware. If you are running into issues, [flashing the manufacturer firmware](How to go back to the manufacturer firmware?) and sending `M502` + `M500` after resets your machine to its original condition.
@@ -89,6 +91,10 @@ Yes! There is a version of my firmware with BLtouch support and in-depth instruc
 
 #### My print quality looks like shit!
 If everything is fine with your machine and you got it all [calibrated](https://github.com/davidramiro/Marlin-AI3M/wiki/Calibration), this firmware will produce the same if not better results than the stock firmware. Check the usual stuff - extrusion issues? Clogged nozzle/hotend? Bad bed adhesion? Loose belts or pulley grub screws? Bad/moist filament? You get the idea. If you are sure your machine is in splendid condition and your slicer settings are good, return to the official firmware. If that fixes the problem, feel free to create a bug report on GitHub.
+
+#### My print suddenly stopped!
+Probably the [Thermal Runaway Protection](http://marlinfw.org/docs/configuration/configuration.html#thermal-protection) kicked in. This is a safety feature not present in the manufacturer firmware. It freezes the printer and shuts off all the heaters when something weird happens, e.g. the temperatures can't reach the target for a certain time, the thermistor reads a bad value or if the temperature was too high for a certain time. This doesn't have to mean your printer was almost catching on fire, but it might be worth checking if the heater and thermistor cartridge work well and is properly screwed in. But it might just have been something trivial like the fan cooling down the nozzle (remember, on this firmware it runs faster than on default - good idea to limit it to 70% in your slicer). Please note that there will be only a single `Thermal runaway` error via serial (USB), but nothing on the screen.  
+Otherwise, establishing a serial connection via USB while printing will reset the board and thus stop the print. E.g. if you have your laptop plugged in while printing from SD and you open Cura, it might try to connect and ruin your print. Nothing I can do about it, that's also to be considered on the default firmware.
 
 #### The Mesh test looks bad/messy.
 But your prints look good? Ignore it - it's just very quick and rough check. If you do have first layer/adhesion issues while printing as well, your Mesh is too high/too low. Redo it.
