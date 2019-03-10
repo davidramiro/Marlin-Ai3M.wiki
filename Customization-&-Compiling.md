@@ -4,8 +4,10 @@ The bare minimum you have to configure is motor direction and stepper driver typ
 
 
 ## Getting started
-- Download [Arduino IDE](https://www.arduino.cc/en/main/software)
+- Download and install [Arduino IDE](https://www.arduino.cc/en/main/software)
 - Clone or download this repo
+- Browse into the Marlin folder and run `Marlin.ino`
+- Arduino IDE should now open and show all the files corresponding to this firmware.
 - In the IDE, under `Tools -> Board` select `Genuino Mega or Mega 2560` and under `Processor`, select `ATmega2560`
 - Start off by looking at line `559` to `566` and line `857` to `865` in `Configuration.h`, edit the file according to your stepper driver type and direction (see the comments)
 - That's it for the basic setup. You can either make further adjustments or jump straight to [compilation](#Compiling).
