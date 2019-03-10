@@ -9,12 +9,12 @@
 - Measure where your pencil marking is now. If it's exactly 20 mm to the extruder, it's perfectly calibrated
 - If it's less or more than 20 mm, subtract that value from 120 mm, e.g.:
 - If you measure 25 mm, your result would be 95 mm. If you measure 15 mm, your result would be 105 mm
-- Calculate your new value: (100 mm / actually extruded filament) * your current E-Steps (default for i3 Mega: 92.6, Mega-S: 384)
+- Calculate your new value: **(100 mm / actually extruded filament) * your current E-steps** (default: i3 Mega 92.6, Mega-S 384)
 - For example, if your markings are at 15 mm, you'd calculate: (100/105) * 92.6 = 88.19
 - Put in the new value like this: `M92 X80.00 Y80.00 Z400.00 Exxx.xx`, replacing `x` with your value
 - Save with `M500`
 - Finish with `M82`
-- You can repeat the process if you want to get even more precise, you'd have to replace 92.6 with your newly calibrated value in the next calculation.
+- You can repeat the process if you want to get even more precise, you'd have to replace "your current E-steps" with your newly calibrated value in the next calculation.
 
 
 ## PID tuning
@@ -24,7 +24,7 @@
 - Turn on parts cooling fan with (`M106`)
 - If you use the stock cooler, I generally recommend running it at 70% (`M106 S191`) because of the 12V mod. Remember to also limit it in your slicer.
 - Send `M303 E0 S210 C15 U1` to start extruder PID auto tuning
-- Wait for it to finish (Can take about 15 minutes)
+- Wait for it to finish (Get a coffee. This can take a while.)
 - Send `M303 E-1 S60 C6 U1` to start heatbed PID auto tuning
 - Wait for it to finish
 - Save with `M500`, turn off fan with `M106 S0`
