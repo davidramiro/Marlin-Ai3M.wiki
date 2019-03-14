@@ -3,7 +3,7 @@ Installing a custom firmware is not a 5-minute-job of flashing and forgetting ab
 [Does this work with the Mega-S?](#does-this-work-with-the-mega-s)  
 [Are there any disadvantages to the original firmware?](#are-there-any-disadvantages-to-the-original-firmware)  
 [Can I brick my printer with this?](#can-i-brick-my-printer-with-this)  
-[The special menu doesn't work / The printer won't read my SD card.](#the-special-menu-doesnt-work-the-printer-wont-read-my-sd-card)  
+[The special menu doesn't work / The printer won't read my SD card.](#the-special-menu-doesnt-work--the-printer-wont-read-my-sd-card)  
 [The printer freezes when entering the Print menu.](#the-printer-freezes-when-entering-the-print-menu)  
 [I use stock drivers on some motors and TMC2208 on others, can I use this firmware?](#i-use-stock-drivers-on-some-motors-and-tmc2208-on-others-can-i-use-this-firmware)  
 [The display still shows 1.1.0.](#the-display-still-shows-110)  
