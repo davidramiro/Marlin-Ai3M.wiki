@@ -3,7 +3,7 @@ Installing a custom firmware is not a 5-minute-job of flashing and forgetting ab
 [Does this work with the Mega-S?](#does-this-work-with-the-mega-s)  
 [Are there any disadvantages to the original firmware?](#are-there-any-disadvantages-to-the-original-firmware)  
 [Can I brick my printer with this?](#can-i-brick-my-printer-with-this)  
-[The special menu doesn't work.](#the-special-menu-doesnt-work)  
+[The special menu doesn't work / The printer won't read my SD card.](#the-special-menu-doesnt-work-the-printer-wont-read-my-sd-card)  
 [The printer freezes when entering the Print menu.](#the-printer-freezes-when-entering-the-print-menu)  
 [I use stock drivers on some motors and TMC2208 on others, can I use this firmware?](#i-use-stock-drivers-on-some-motors-and-tmc2208-on-others-can-i-use-this-firmware)  
 [The display still shows 1.1.0.](#the-display-still-shows-110)  
@@ -38,7 +38,7 @@ Basically, you can just flash it by following the instructions and continue prin
 #### Can I brick my printer with this?
 No, as long as you don't have a power outage while flashing, you cannot do irreversible damage to your printer with this firmware. If you are running into issues, [flashing the manufacturer firmware](#how-to-go-back-to-the-manufacturer-firmware) and sending `M502` + `M500` after resets your machine to its original condition.
 
-#### The special menu doesn't work.
+#### The special menu doesn't work / The printer won't read my SD card.
 If the screen simply freezes when entering the SD print menu, [see below.](#the-printer-freezes-when-entering-the-print-menu) 
 For the special menu to work, you need to have a working SD card inserted.
 The i3 Mega is very picky about SD cards. Use smaller cards, SD cards over 16GB can cause issues. Format your card as FAT or FAT32 with [this tool](https://www.sdcard.org/downloads/formatter_4/). Also, the SD port can be a bit weird sometimes, try not fully inserting the card.
