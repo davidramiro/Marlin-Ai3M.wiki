@@ -36,7 +36,7 @@ Keep in mind that even on the manufacturer firmware, you were always running Mar
 Basically, you can just flash it by following the instructions and continue printing like you did before.
 
 #### Can I brick my printer with this?
-No, as long as you don't have a power outage while flashing, you cannot do irreversible damage to your printer with this firmware. If you are running into issues, [flashing the manufacturer firmware](How to go back to the manufacturer firmware?) and sending `M502` + `M500` after resets your machine to its original condition.
+No, as long as you don't have a power outage while flashing, you cannot do irreversible damage to your printer with this firmware. If you are running into issues, [flashing the manufacturer firmware](#how-to-go-back-to-the-manufacturer-firmware) and sending `M502` + `M500` after resets your machine to its original condition.
 
 #### The special menu doesn't work.
 If the screen simply freezes when entering the SD print menu, [see below.](#the-printer-freezes-when-entering-the-print-menu) 
