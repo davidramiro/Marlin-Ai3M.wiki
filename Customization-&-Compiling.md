@@ -44,16 +44,18 @@ There is an old version of the i3 Mega that only has one Z endstop. To make this
 
 Base frequency is 488.28 Hz. Incrementing the value by one doubles the frequency, although it also halves control resolution (to mitigate that loss, you can enable `SOFT_PWM_DITHER`).
 
-| SOFT_PWM_SCALE  	| Fan & Hotend PWM Frequency  	| Hotbed Frequency  	|
-|:-:	                |:-:	                        |:-:	                |
-|  0 	 	 	|  488.28 Hz 	 	 	|  7.62 Hz 	 	|
-|  1  	 	 	|  976.56 Hz 	 	 	|  15.24 Hz 	 	|
-|  2 			|  1953.12 Hz 	 	 	|  30.48 Hz 	 	|
-|  3 			|  3906.24 Hz 	 	 	|  60.96 Hz 	 	|
-|  ... 	 	 	|  ... 	 		 	|  ...		 	|
+| SOFT_PWM_SCALE  	| Fan & Heater PWM Frequency  	|
+|:-:	                |:-:	                        |
+|  0 	 	 	|  7.6294 Hz 	 	 	| 
+|  1  	 	 	|  15.2588 Hz 	 	 	|
+|  2 			|  30.5176 Hz 	 		|
+|  3 			|  61.0352 Hz 	 	 	|
+|  4 	 	 	|  122.0703 Hz 	 	 	|
+|  5	 	 	|  244.1406 Hz 	 	 	|
+|  ... 	 	 	|  ... 	 		 	|
 
 
-For reference, Sunon MF50151VX-A99 fans run well on 488.28 Hz (`SOFT_PWM_SCALE 0`). The stock fan runs well on 1953.12 Hz (`SOFT_PWM_SCALE 2`). I would only recommend going higher by `SOFT_PWM_SCALE` if you know what you are doing. Keep the specifications of the electronics (e.g. transistors/MOSFETs) involved in mind when changing PWM frequencies. To raise fan PWM frequency without affecting heaters, you have to use `FAST_PWM_FAN` instead.
+For reference, Sunon MF50151VX-A99 fans run well on 7.6294 Hz (`SOFT_PWM_SCALE 0`). The stock fan runs well on 30.5176 Hz (`SOFT_PWM_SCALE 2`). I would only recommend going higher by `SOFT_PWM_SCALE` if you know what you are doing. Keep the specifications of the electronics (e.g. transistors/MOSFETs) involved in mind when changing PWM frequencies. To use fast PWM frequencies without affecting heaters, you have to use `FAST_PWM_FAN` instead.
 
 ##### FAST_PWM_FAN
 - Uncomment `#define FAST_PWM_FAN`. To change the fast PWM frequency, change the value of `setPwmFrequency(FAN_PIN, 1);` in `temperature.cpp`, line 1132. Incrementing by one halves the frequency.
