@@ -1,4 +1,4 @@
-Without any changes, the firmware source code and the provided hex-files work with an Anycubic i3 Mega with 2 Z-axis endstops and TMC2208 with connectors in original orientation.
+Without any changes, the firmware source code and the provided hex-files work with an Anycubic i3 Mega with 2 Z-axis endstops and TMC2208 with connectors in original orientation (corresponding to the `TMC2208.hex` file).
 
 The bare minimum you have to configure is motor direction and stepper driver type, which I am going to describe below. 
 
