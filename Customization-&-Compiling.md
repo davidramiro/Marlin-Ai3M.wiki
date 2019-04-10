@@ -40,7 +40,7 @@ There is an old version of the i3 Mega that only has one Z endstop. To make this
 - You might have to try different options until you get good results.
 
 ##### Software PWM Frequency
-- By default, this firmware uses Software PWM for fans. You can disable `FAN_SOFT_PWM` completely or change the PWM frequency by changing the value of `#define SOFT_PWM_SCALE`. This will also affect heaters.
+- By default, this firmware does not use software PWM for fans. You can enable `FAN_SOFT_PWM` and adjust the PWM frequency by changing the value of `#define SOFT_PWM_SCALE`. This will also affect heaters.
 
 Base frequency is 7.6294 Hz. Incrementing the value by one doubles the frequency, although it also halves control resolution (to mitigate that loss, you can enable `SOFT_PWM_DITHER`).
 
