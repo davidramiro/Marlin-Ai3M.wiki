@@ -22,7 +22,7 @@
 **PID calibration is only necessary if you experience issues with too low or fluctuating temperatures.**
 
 - Turn on parts cooling fan with (`M106`)
-- If you use the stock cooler, I generally recommend running it at 70% (`M106 S191`) because of the 12V mod. Remember to also limit it in your slicer.
+- If you use the stock cooler, I generally recommend running it at 75% (`M106 S191`) because of the 12V mod. Remember to also limit it in your slicer.
 - Send `M303 E0 S210 C15 U1` to start extruder PID auto tuning
 - Wait for it to finish (Get a coffee. This can take a while.)
 - Send `M303 E-1 S60 C6 U1` to start heatbed PID auto tuning
