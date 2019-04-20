@@ -61,13 +61,13 @@ Do not get some cheap clones from Amazon or eBay - especially not v2.0 (chip on 
 Set your Vref to at least 1V on X, Z, E1, and 1.15V on Y and E0. Make sure your fan is cooling them appropriately. You can lower the voltage afterwards, if you want to be precise about it. Too low and you will get layer shifts. There is no "perfect" voltage - though the often recommended 0.85-0.95V are too low on some machines.
 
 #### My fan is louder on 12V. Will this cause any issues?
-No. For most materials, you can limit it to 65% in your slicer.
+No. For most materials, you can limit it to 75% or lower in your slicer.
 
 #### My stock fan whines. (Especially at layer two when printing a GCode from Cura)
-Your fan will noticeably whine under 30%. If you set your max speed to 60%, it will try to start the fan at like 15% on layer two - that causes whining. Set your initial fan speed to 30% (advanced settings).
+Your fan will noticeably whine under 30%. E.g. If you set your max speed to 60%, it will try to start the fan at like 15% on layer two - that causes whining. Set your initial fan speed to 30% (advanced settings).
 
 #### My hotend fails to reach the desired temperature.
-Read the [wiki section about PID tuning](https://github.com/davidramiro/Marlin-AI3M/wiki/Calibration#PID-tuning). If it happens when the stock cooling fan kicks in, you might have not limited it to 70%.
+Read the [wiki section about PID tuning](https://github.com/davidramiro/Marlin-AI3M/wiki/Calibration#PID-tuning). If it happens when the stock cooling fan kicks in, you might have not limited it to 75%.
 
 Also, maybe try these PID values that work very well for me: `M301 P20.28 I1.45 D71.01` and save with `M500`
 
@@ -79,7 +79,7 @@ That is the PWM control of the bed you are seeing. Enjoy the stable temperatures
 No :(
 
 #### The printer refuses to start and reports `Failed to enable Bed Leveling`.
-Using my S3D profile? It's set to use Mesh Bed Leveling. If you don't use that feature, remove `M420 S1` and `M500` from the start code.
+Using my S3D profile? It's set to use Mesh Bed Leveling. If you don't use that feature, remove `M420 S1` and `M501` from the start code.
 You did the Mesh Leveling and it still reports this? You probably forgot to save it with `M500` after, redo the process. Also, not sending `M502` + `M500` after flashing the firmware might cause this.
 
 #### I am getting layer shifts on the Y axis.
