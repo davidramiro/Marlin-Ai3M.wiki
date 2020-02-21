@@ -6,7 +6,7 @@ Installing a custom firmware is not a 5-minute-job of flashing and forgetting ab
 [The special menu doesn't work / The printer won't read my SD card.](#the-special-menu-doesnt-work--the-printer-wont-read-my-sd-card)  
 [The printer freezes when entering the Print menu.](#the-printer-freezes-when-entering-the-print-menu)  
 [I use stock drivers on some motors and TMC2208 on others, can I use this firmware?](#i-use-stock-drivers-on-some-motors-and-tmc2208-on-others-can-i-use-this-firmware)  
-[The Y axis travels too far after a print is finished and makes noise.](#the-y-axis-travels-too-far-after-a-print-is-finished-and-makes-noise)
+[The Y axis travels too far after a print is finished and makes noise.](#the-y-axis-travels-too-far-after-a-print-is-finished-and-makes-noise)  
 [The display still shows 1.1.0.](#the-display-still-shows-110)  
 [I want to get TMC2208. What should I consider?](#i-want-to-get-tmc2208-what-should-i-consider)  
 [What about Vref voltages on TMC2208? ](#what-about-vref-voltages-on-tmc2208)  
