@@ -6,6 +6,7 @@ Installing a custom firmware is not a 5-minute-job of flashing and forgetting ab
 [The special menu doesn't work / The printer won't read my SD card.](#the-special-menu-doesnt-work--the-printer-wont-read-my-sd-card)  
 [The printer freezes when entering the Print menu.](#the-printer-freezes-when-entering-the-print-menu)  
 [I use stock drivers on some motors and TMC2208 on others, can I use this firmware?](#i-use-stock-drivers-on-some-motors-and-tmc2208-on-others-can-i-use-this-firmware)  
+[The Y axis travels too far after a print is finished and makes noise.](#the-y-axis-travels-too-far-after-a-print-is-finished-and-makes-noise)
 [The display still shows 1.1.0.](#the-display-still-shows-110)  
 [I want to get TMC2208. What should I consider?](#i-want-to-get-tmc2208-what-should-i-consider)  
 [What about Vref voltages on TMC2208? ](#what-about-vref-voltages-on-tmc2208)  
@@ -50,6 +51,25 @@ Important note: On the SD card that comes with the printer there is a folder wit
 #### I use stock drivers on some motors and TMC2208 on others, can I use this firmware?
 Yes. Most likely, `stock_drivers.hex` will work just fine (if you reversed your TMC2208's connectors or use "v2.0")
 If not, you will need to adjust the motor directions as described [here](https://github.com/davidramiro/Marlin-AI3M/wiki/Customization-&-Compiling).
+
+#### The Y axis travels too far after a print is finished and makes noise.
+This happens when using Cura, just add a single line with `G90` before the `G1 Y180 F2000` line.
+
+It should look something like this:
+```
+M104 S0
+M140 S0
+M84
+M107
+G91
+G1 E-1 F300
+G1 Z+0.5 E-5 ;X-20 Y-20 F{speed_travel}
+G28 X0
+G90
+G1 Y180 F2000
+M84
+M300 P300 S4000
+```
 
 #### The display still shows 1.1.0.
 That is normal. If it doesn't beep on startup, it's on the new firmware.
