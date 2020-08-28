@@ -11,7 +11,7 @@
 - If you measure 25 mm, your result would be 95 mm. If you measure 15 mm, your result would be 105 mm
 - Calculate your new value: **(100 mm / actually extruded filament) * your current E-steps** (default: i3 Mega 92.6, Mega-S 384)
 - For example, if your markings are at 15 mm, you'd calculate: (100/105) * 92.6 = 88.19
-- Put in the new value like this: `M92 X80.00 Y80.00 Z400.00 Exxx.xx`, replacing `x` with your value
+- Put in the new value like this: `M92 Exxx.xx`, replacing `x` with your value
 - Save with `M500`
 - Finish with `M82`
 - You can repeat the process if you want to get even more precise, you'd have to replace "your current E-steps" with your newly calibrated value in the next calculation.
