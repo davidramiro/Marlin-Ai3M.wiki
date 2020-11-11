@@ -7,7 +7,7 @@ Installing a custom firmware is not a 5-minute-job of flashing and forgetting ab
 [The printer freezes when entering the Print menu.](#the-printer-freezes-when-entering-the-print-menu)  
 [I use stock drivers on some motors and TMC2208 on others, can I use this firmware?](#i-use-stock-drivers-on-some-motors-and-tmc2208-on-others-can-i-use-this-firmware)  
 [The Y axis travels too far after a print is finished and makes noise.](#the-y-axis-travels-too-far-after-a-print-is-finished-and-makes-noise)  
-[The display still shows 1.1.0.](#the-display-still-shows-110)  
+[The display shows a wrong firmware version](#the-display-shows-a-wrong-firmware-version)  
 [I want to get TMC2208. What should I consider?](#i-want-to-get-tmc2208-what-should-i-consider)  
 [What about Vref voltages on TMC2208? ](#what-about-vref-voltages-on-tmc2208)  
 [My fan is louder on 12V. Will this cause any issues?](#my-fan-is-louder-on-12v-will-this-cause-any-issues)  
@@ -71,8 +71,8 @@ M84
 M300 P300 S4000
 ```
 
-#### The display still shows 1.1.0.
-That is normal. If it doesn't beep on startup, it's on the new firmware.
+#### The display shows a wrong firmware version.
+That is normal, that menu can't get updated via flashing this Marlin version. If the printer doesn't beep on startup, it's on the new firmware.
 
 #### I want to get TMC2208. What should I consider?
 Do not get some cheap clones from Amazon or eBay - especially not v2.0 (chip on the top of the PCB). Get genuine ones from [Watterott](https://www.watterott.com/en/SilentStepStick-TMC2208-3D-Printer-Bundle-5pcs) or at least FYSETC v1.2. I cannot help you with troubleshooting if you decide to go with cheap drivers that have extremely poor thermal design.
